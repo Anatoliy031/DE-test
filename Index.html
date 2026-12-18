@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | GitHub Pages</title>
+    
+    <!-- Шрифт Inter (похож на дизайн интерфейса GitHub) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Цветовая палитра, похожая на GitHub */
+            --bg-color: #0d1117; /* Основной черный фон */
+            --card-bg: rgba(20, 23, 27, 0.8); /* Полупрозрачный белый блок */
+            --text-primary: #e4e5e9; /* Светло-серый для заголовков */
+            --text-secondary: #8b949e; /* Средне-серый для основного текста */
+            --blue-accent: #3769ff; /* Синий акцент как у лого GitHub */
+            --border-color: #414850; /* Цвет границ */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none; /* Убираем подчеркивание со ссылок */
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* Анимация появления */
+        .content {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .content.visible {
+            animation: fadeInUp 1s ease-out 0.5s forwards; /* Задержка 0.5 сек */
+        }
+
+        @keyframes fadeInUp {
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Заголовок */
+        h1 {
+            font-size: 4rem; /* Крупный заголовок */
+            font-weight: 800;
+            margin: 10px 0;
+            background: linear-gradient(90deg, #fff, #8b949e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Дата */
+        .date-line {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+        }
+
+        /* Текст описания */
+        .description {
+            max-width: 600px;
+            margin: 0 auto 50px auto; /* Центрируем и отступляем */
+            font-size: 1.2rem; /* Адаптивный размер текста */
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Кнопка (Sticky Button style) */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #238636; /* Зеленый цвет GitHub */
+            color: white !important; /* Убираем красный цвет фона как у кнопки на главной */
+            border: none;
+            font-weight: 600;
+            text-decoration: none !important;
+            border-radius: 8px; /* Прямоугольные углы */
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2ea043; /* Зеленый при наведении */
+        }
+
+        /* Кнопка ссылок (для примера) - стили как в дизайне */
+        .nav-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--text-secondary);
+        }
+        
+        .btn {
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container content">
+        <!-- Блок, где отображается текущая дата -->
+        <section class="date-line" id="datetime">
+            Загрузка даты...
+        </section>
+
+        <h1>Привет, Гитхаб!</h1>
+        
+        <!-- Блок с описанием -->
+        <section class="description">
+            Я создаю красивые анимации и страницы по запросу. 
+            Добро пожаловать в мой код.
+            <br><br>
+            Здесь можно разместить любой текст или ссылку, которую вы хотите.
+        </section>
+
+        <!-- Пример ссылки (можно убрать эту строку, если не используете ссылку) -->
+        <a href="#" class="btn">Читать далее</a>
+    </div>
+
+    <!-- Скрипт, который меняет дату в реальном времени -->
+    <script>
+        function updateDate() {
+            const now = new Date();
+            // Форматируем дату: День, Месяц (Май), Год
+            const dateText = now.toLocaleDateString('ru-RU', { 
+                weekday: 'long', // День недели (например, Воскресенье)
+                day: 'numeric'   // Номер дня (3)
+            });
+
+            const timeText = now.toLocaleTimeString('ru-RU', { 
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const container = document.getElementById('datetime');
+            
+            // Вставляем текущую дату и waktu на странице
+            container.innerHTML = `
+                <div class="date-line">${dateText} | ${timeText}</div>
+            `;
+            
+            // Обновляем контент (если нужно убрать дату с куска кода выше)
+            container.innerHTML = ""; 
+        }
+
+        // Запускаем обновление сразу и каждый 2 секунды
+        updateDate();
+        setInterval(updateDate, 2000);
+
+    </script>
+</body>
+</html>
